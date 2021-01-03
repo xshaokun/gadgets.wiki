@@ -46,11 +46,13 @@ den1 = mesh_var(den1, 'den', xh)  # 构建密度分布的网格
 
 ```
 .get_dvolumn()    # 计算每个网格的体积（由于是轴对称系统，实际计算的是圆环体积）
-.get_theta()      # 计算每个网格的theta角（与z轴的夹角）
+.get_theta()      # 计算每个网格中心对应的theta角（与z轴的夹角）
+.get_radius('x')     # 计算每个格点到坐标原点的（径向）距离
 ```
 
 ### 其他函数
 
 ```
 count_enclosed(coord, den, weight='mass', direction='r', interval=5)    # 给定某一方向，由里向外积分网格包含的气体质量，得到关于距离的分布
+average(coord, var, interval=1, weights=None)  # 计算在不同半径处的平均值
 ```
